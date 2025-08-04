@@ -1,17 +1,19 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 export default function Home() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 space-y-16">
       <section className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
         <div className="space-y-6">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-            Full‑stack Engineer pivoting to AI tooling
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-[var(--foreground)]">
+            Pragmatic engineering that moves the needle.
           </h1>
-          <p className="text-lg text-black/70 dark:text-white/70">
-            10 years building web products end‑to‑end. Now focused on assistants and automations that remove repetitive daily tasks.
+          <p className="text-lg text-[color:oklab(from var(--foreground) calc(100% - 65%) a b)] dark:text-[color:oklab(from var(--foreground) calc(100% - 20%) a b)]">
+            10 years of shipping reliable web software; today, accelerating teams with AI.
           </p>
           <div className="flex gap-4">
             <Link
@@ -28,8 +30,25 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-black/10 dark:border-white/10">
-          <Image src="/placeholder-hero.jpg" alt="Placeholder" fill className="object-cover" />
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[color:oklab(from var(--foreground) 20% a b)] dark:border-[color:oklab(from var(--foreground) 30% a b)]">
+          <Image
+            src="https://picsum.photos/1600/1200"
+            alt="Showcase"
+            fill
+            className="object-cover"
+            unoptimized
+            priority
+          />
+          {/* soft animated gradient halo */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -inset-6 -z-10 rounded-[32px] blur-3xl"
+            style={{
+              background:
+                "radial-gradient(600px 300px at 30% 10%, rgba(34,113,255,0.18), transparent), radial-gradient(600px 300px at 80% 90%, rgba(0,0,0,0.06), transparent)",
+              animation: "pulse 7s ease-in-out infinite",
+            }}
+          />
         </div>
       </section>
 
@@ -42,23 +61,31 @@ export default function Home() {
           { title: "Collaboration", desc: "Clear communication with clients and cross‑functional teams." },
           { title: "Web platform", desc: "Modern Next.js, TypeScript, Tailwind, Node." },
         ].map((item, i) => (
-          <motion.div
+          <div
             key={item.title}
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-10%" }}
-            transition={{ duration: 0.4, delay: i * 0.06 }}
-            className="rounded-2xl border border-black/10 dark:border-white/10 p-5 bg-white/60 dark:bg-white/5 backdrop-blur"
+            className={cn(
+              "rounded-2xl p-5 backdrop-blur",
+              // light: elevate surface for contrast; dark: translucent
+              "bg-white/80 dark:bg-white/5",
+              "border border-[color:oklab(from var(--foreground) 20% a b)] dark:border-[color:oklab(from var(--foreground) 30% a b)]",
+              "opacity-0 translate-y-3 will-change-transform"
+            )}
+            style={{
+              animation: `fadeUp 500ms ease both`,
+              animationDelay: `${i * 80}ms`,
+            }}
           >
-            <h3 className="font-semibold">{item.title}</h3>
-            <p className="text-sm text-black/70 dark:text-white/70 mt-1">{item.desc}</p>
-          </motion.div>
+            <h3 className="font-semibold text-[var(--foreground)]">{item.title}</h3>
+            <p className="text-sm mt-1 text-[color:oklab(from var(--foreground) calc(100% - 65%) a b)] dark:text-[color:oklab(from var(--foreground) calc(100% - 25%) a b)]">
+              {item.desc}
+            </p>
+          </div>
         ))}
       </section>
 
-      <section className="rounded-2xl border border-black/10 dark:border-white/10 p-6 bg-white/60 dark:bg-white/5 backdrop-blur">
-        <h2 className="text-xl font-semibold mb-2">Now</h2>
-        <p className="text-black/70 dark:text-white/70">
+      <section className="rounded-2xl p-6 backdrop-blur bg-white/85 dark:bg-white/5 border border-[color:oklab(from var(--foreground) 20% a b)] dark:border-[color:oklab(from var(--foreground) 30% a b)]">
+        <h2 className="text-xl font-semibold mb-2 text-[var(--foreground)]">Now</h2>
+        <p className="text-[color:oklab(from var(--foreground) calc(100% - 60%) a b)] dark:text-[color:oklab(from var(--foreground) calc(100% - 25%) a b)]">
           Exploring AI assistants to streamline everyday development and operations.
         </p>
       </section>

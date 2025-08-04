@@ -1,8 +1,37 @@
 {
-  "summary": "Full‑stack engineer with 10 years of experience building web applications, currently focused on AI‑assisted tools and automation.",
-  "skills": ["TypeScript", "React / Next.js", "Node.js", "Tailwind CSS", "CI/CD", "Testing", "Cloud"],
+  "summary": "MrđanStajić EmailAddress:mrdjan.stajic@gmail.com Phone:+381659912302 LinkedIn:www.linkedin.com/in/mrdjan-stajic Portfolio:mrdjan.net Dateofbirth:23.February1991 Address:11000Belgrade,Serbia",
+  "skills": [
+    "Softwaredevelopment",
+    "Testing",
+    "CI/CD.Automatization.Mentoring.Softwarearchitecture.",
+    "Requirementsgatheringandcreatinguserstories(softwarerequirements)withPOsandUX.",
+    "Techstack:",
+    "JavaScript",
+    "TypeScript",
+    "ReactJS",
+    "Node.js",
+    "NestJS",
+    "Azure pipelines",
+    "CI/CD",
+    "Gulp",
+    "Webpack",
+    "CSS/SCSS",
+    "ReactTestingLibrary",
+    "ReactNative",
+    "Jest",
+    "Enzyme",
+    "MongoDB",
+    "CSSinJS"
+  ],
   "experience": [],
   "projects": [],
-  "education": [],
+  "education": [
+    {
+      "school": "TheUniversityUnion,FacultyofComputerScience,October2010–present"
+    },
+    {
+      "school": "Finalyearstudent"
+    }
+  ],
   "certifications": []
 }
